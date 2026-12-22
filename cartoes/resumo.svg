@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="340" viewBox="0 0 560 340" role="img" aria-label="GitHub activity">
+<style>
+  .t { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+  .s { font-family: Georgia, 'Times New Roman', serif; }
+  .m { font-family: Consolas, 'SFMono-Regular', 'Liberation Mono', monospace; }
+  .sobe { opacity: 0; animation: sobe .9s cubic-bezier(.22,1,.36,1) forwards; }
+  @keyframes sobe { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }</style>
+<rect x=".5" y=".5" width="559" height="339" rx="16" fill="#07090a" stroke="#1c2426"/>
+<text x="28" y="44" class="m" font-size="12" letter-spacing="2" fill="#626b67">GITHUB ACTIVITY</text>
+<g class="sobe" style="animation-delay:0.10s">
+  <text x="28" y="104" class="s" font-size="40" fill="#d9b25a">254</text>
+  <text x="28" y="128" class="t" font-size="13" fill="#9ba39f">contributions in the last year</text>
+</g><g class="sobe" style="animation-delay:0.18s">
+  <text x="298" y="104" class="s" font-size="40" fill="#ece8df">249</text>
+  <text x="298" y="128" class="t" font-size="13" fill="#9ba39f">commits in the last year</text>
+</g><g class="sobe" style="animation-delay:0.26s">
+  <text x="28" y="186" class="s" font-size="40" fill="#ece8df">3 days</text>
+  <text x="28" y="210" class="t" font-size="13" fill="#9ba39f">current streak</text>
+</g><g class="sobe" style="animation-delay:0.34s">
+  <text x="298" y="186" class="s" font-size="40" fill="#ece8df">4 days</text>
+  <text x="298" y="210" class="t" font-size="13" fill="#9ba39f">best streak</text>
+</g><g class="sobe" style="animation-delay:0.42s">
+  <text x="28" y="268" class="s" font-size="40" fill="#ece8df">4</text>
+  <text x="28" y="292" class="t" font-size="13" fill="#9ba39f">public repositories</text>
+</g><g class="sobe" style="animation-delay:0.50s">
+  <text x="298" y="268" class="s" font-size="40" fill="#ece8df">19</text>
+  <text x="298" y="292" class="t" font-size="13" fill="#9ba39f">active days</text>
+</g><path d="M28 72 H532" stroke="#1c2426"/>
+</svg>
