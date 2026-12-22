@@ -21,7 +21,7 @@ jobs:
 
           # calendario 3d das contribuicoes
           plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
+          plugin_isocalendar_duration: half-year
 
           # linguagens mais usadas
           plugin_languages: yes
@@ -31,19 +31,7 @@ jobs:
 
           # a que horas e dias faz commits
           plugin_habits: yes
-          plugin_habits_charts: yes
           plugin_habits_from: 200
           plugin_habits_days: 30
-          plugin_habits_facts: no
-
-          # linhas de codigo adicionadas e removidas
-          plugin_lines: yes
-
-          # nota do portfolio no pagespeed da google
-          plugin_pagespeed: yes
-          plugin_pagespeed_url: https://devtinany.github.io/portfolio/
-
-          # conquistas do github
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_threshold: C
+          plugin_habits_facts: yes
+          plugin_habits_charts: no
