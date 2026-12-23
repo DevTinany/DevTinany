@@ -5,11 +5,12 @@ import { writeFileSync, readFileSync, mkdirSync } from "node:fs"
 const utilizador = "devTinany"
 const pasta = "cartoes"
 
-// cores do portfolio
+// cores do portfolio verde
 const cor = {
-  fundo: "#07090a", cartao: "#0d1213", linha: "#1c2426",
-  texto: "#ece8df", texto2: "#9ba39f", texto3: "#626b67",
-  ouro: "#d9b25a", ouroEscuro: "#b78d30", verde: "#3fae8c", verdeClaro: "#7fd1b5"
+  fundo: "#0a0f0d", cartao: "#111a15", linha: "#1f2b24",
+  texto: "#e8efe6", texto2: "#9fb0a4", texto3: "#5f6f64",
+  ouro: "#a7f432", ouroEscuro: "#7fbf1f", verde: "#5fa04e", verdeClaro: "#cdf98a",
+  azul: "#6cb6ff"
 }
 const sans = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
 const serifa = "Georgia, 'Times New Roman', serif"
@@ -88,74 +89,121 @@ const estiloBase = `
   @keyframes sobe { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }`
 
-// banner do topo: nome, frase e uma esfera de pontos que cintila
-function banner() {
-  const L = 1200, A = 380
-  const pontos = []
-  const n = 900, cx = 930, cy = 190, raio = 150
-  const inclina = 0.35
-  for (let i = 0; i < n; i++) {
-    const y = 1 - (i / (n - 1)) * 2
-    const r = Math.sqrt(1 - y * y)
-    const th = i * Math.PI * (3 - Math.sqrt(5))
-    const x = Math.cos(th) * r, z = Math.sin(th) * r
-    // inclina a esfera para se ver de cima
-    const y2 = y * Math.cos(inclina) - z * Math.sin(inclina)
-    const z2 = y * Math.sin(inclina) + z * Math.cos(inclina)
-    const onda = 1 + 0.06 * Math.sin(th * 3 + y * 5)
-    const px = cx + x * raio * onda, py = cy + y2 * raio * onda
-    const perto = (z2 + 1) / 2
-    const tam = (0.6 + perto * 1.5).toFixed(2)
-    const tom = i % 5 === 0 ? cor.verde : cor.ouro
-    const op = (0.15 + perto * 0.85).toFixed(2)
-    pontos.push(`<circle class="p p${i % 6}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${tam}" fill="${tom}" opacity="${op}"/>`)
+// o meu avatar em cartoon, o mesmo do portfolio
+const avatar = readFileSync(new URL("./avatar.svg", import.meta.url), "utf8")
+const estiloAvatar = `
+  .av { fill: none; stroke: #1a0f08; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .so-boca-alegre { opacity: 1; }
+  .so-mao-e { animation: tecla .2s steps(1) infinite; }
+  .so-mao-d { animation: tecla .2s steps(1) infinite .1s; }
+  @keyframes tecla { 0% { transform: translateY(-3px); } 50% { transform: none; } }
+  .so-luz { animation: luz .5s steps(2) infinite; }
+  @keyframes luz { 0% { opacity: .03; } 100% { opacity: .09; } }
+  .so-palpebra { transform-box: fill-box; transform-origin: top; animation: pisca 4.5s infinite; }
+  @keyframes pisca { 0%, 92%, 100% { transform: scaleY(.6); } 95% { transform: scaleY(2.3); } }
+`
+
+// predios de pixeis com janelas acesas, para o fundo
+function cidade(L, base, semente, alturaMax) {
+  let x = 0, k = semente, out = "", n = 0
+  const aleatorio = () => { k = (k * 9301 + 49297) % 233280; return k / 233280 }
+  while (x < L) {
+    const w = 34 + Math.floor(aleatorio() * 46), h = 30 + Math.floor(aleatorio() * alturaMax)
+    out += `<rect x="${x}" y="${base - h}" width="${w - 4}" height="${h}" fill="#0f1712"/>`
+    for (let jy = base - h + 8; jy < base - 8; jy += 12)
+      for (let jx = x + 6; jx < x + w - 10; jx += 10)
+        if (aleatorio() > 0.72) {
+          // so uma em cada seis janelas pisca, para o cartao nao pesar no telemovel
+          const j = Math.floor(aleatorio() * 4)
+          const classe = n++ % 6 === 0 ? ` class="janela j${j}"` : ""
+          out += `<rect${classe} x="${jx}" y="${jy}" width="4" height="5" fill="${cor.ouro}" opacity=".55"/>`
+        }
+    x += w
   }
-  const poeira = Array.from({ length: 60 }, (_, i) => {
-    const x = (i * 197.3) % L, y = (i * 83.7) % A
-    return `<circle class="p p${i % 6}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="0.8" fill="${cor.texto3}"/>`
+  return out
+}
+const estiloCidade = `
+  .janela { animation: acende 5s steps(1) infinite; }
+  .j1 { animation-delay: -1.2s } .j2 { animation-delay: -2.5s } .j3 { animation-delay: -3.7s }
+  @keyframes acende { 0%, 70% { opacity: .55; } 71%, 85% { opacity: .1; } 86%, 100% { opacity: .55; } }`
+
+// grelha suave como a do portfolio
+const grelha = (id) => `<pattern id="${id}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="${cor.ouro}" stroke-opacity=".05"/></pattern>`
+
+// banner do topo: o terminal, o nome e o avatar a escrever no portatil com o cafe ao lado
+function banner() {
+  const L = 1200, A = 400
+  const pontos = Array.from({ length: 70 }, (_, i) => {
+    const x = (i * 197.3) % L, y = (i * 61.7) % 300
+    // so alguns pontos brilham, os outros ficam parados
+    const classe = i % 5 === 0 ? ` class="p p${i % 4}"` : ""
+    return `<circle${classe} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 7 === 0 ? 1.6 : 0.9}" fill="${i % 5 === 0 ? cor.ouro : cor.texto3}"/>`
   }).join("")
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${A}" viewBox="0 0 ${L} ${A}" role="img" aria-label="Garciano Tinany, full stack developer">
-<style>${estiloBase}
+<style>${estiloBase}${estiloAvatar}${estiloCidade}
   .p { animation: brilha 4s ease-in-out infinite; }
-  .p1 { animation-delay: -.7s } .p2 { animation-delay: -1.4s } .p3 { animation-delay: -2.1s } .p4 { animation-delay: -2.8s } .p5 { animation-delay: -3.5s }
-  @keyframes brilha { 0%,100% { opacity: inherit; } 50% { opacity: .15; } }
-  .esfera { animation: flutua 8s ease-in-out infinite; transform-origin: 930px 190px; }
-  @keyframes flutua { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
-  .ponto { animation: pulsa 2s ease-out infinite; transform-origin: 75px 82px; }
-  @keyframes pulsa { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3); } }
-  .linha { stroke-dasharray: 520; stroke-dashoffset: 520; animation: risca 1.6s .6s cubic-bezier(.22,1,.36,1) forwards; }
-  @keyframes risca { to { stroke-dashoffset: 0; } }
+  .p1 { animation-delay: -1s } .p2 { animation-delay: -2s } .p3 { animation-delay: -3s }
+  @keyframes brilha { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
+  .cursor { animation: cursor 1s steps(1) infinite; }
+  @keyframes cursor { 50% { opacity: 0; } }
+  .boneco { animation: flutua 5s ease-in-out infinite; }
+  .vapor { animation: vapor 2.4s ease-in-out infinite; opacity: 0; }
+  .v2 { animation-delay: .8s } .v3 { animation-delay: 1.6s }
+  @keyframes vapor { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-14px); } }
+  @keyframes flutua { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 </style>
 <defs>
-  <radialGradient id="luz" cx="930" cy="190" r="260" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="${cor.ouro}" stop-opacity=".16"/><stop offset="1" stop-color="${cor.ouro}" stop-opacity="0"/>
+  ${grelha("grelha")}
+  <radialGradient id="luz" cx="930" cy="200" r="300" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="${cor.ouro}" stop-opacity=".14"/><stop offset="1" stop-color="${cor.ouro}" stop-opacity="0"/>
   </radialGradient>
-  <linearGradient id="borda" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="${cor.ouro}" stop-opacity=".45"/><stop offset=".5" stop-color="${cor.linha}"/><stop offset="1" stop-color="${cor.verde}" stop-opacity=".35"/>
-  </linearGradient>
+  <clipPath id="moldura"><rect width="${L}" height="${A}" rx="20"/></clipPath>
 </defs>
-<rect x=".5" y=".5" width="${L - 1}" height="${A - 1}" rx="20" fill="${cor.fundo}" stroke="url(#borda)"/>
-<rect width="${L}" height="${A}" rx="20" fill="url(#luz)"/>
-${poeira}
-<g class="esfera">${pontos.join("")}</g>
+<g clip-path="url(#moldura)">
+  <rect width="${L}" height="${A}" fill="${cor.fundo}"/>
+  <rect width="${L}" height="${A}" fill="url(#grelha)"/>
+  <rect width="${L}" height="${A}" fill="url(#luz)"/>
+  ${pontos}
+  <circle cx="720" cy="64" r="24" fill="${cor.ouro}" opacity=".9"/>
+  <circle cx="711" cy="57" r="24" fill="${cor.fundo}"/>
+  <g>${cidade(L, A, 7, 70)}</g>
+  <rect y="${A - 4}" width="${L}" height="4" fill="${cor.ouro}" opacity=".7"/>
+</g>
+<rect x=".5" y=".5" width="${L - 1}" height="${A - 1}" rx="20" fill="none" stroke="${cor.ouro}" stroke-opacity=".45"/>
 
 <g class="sobe" style="animation-delay:.1s">
-  <rect x="56" y="64" width="232" height="36" rx="18" fill="${cor.cartao}" stroke="${cor.linha}"/>
-  <circle class="ponto" cx="75" cy="82" r="4" fill="${cor.verde}"/>
-  <circle cx="75" cy="82" r="4" fill="${cor.verde}"/>
-  <text x="90" y="87" class="m" font-size="12" letter-spacing="1.5" fill="${cor.texto2}">OPEN TO REMOTE WORK</text>
+  <rect x="56" y="50" width="290" height="36" rx="8" fill="${cor.cartao}" stroke="${cor.linha}"/>
+  <text x="74" y="74" class="m" font-size="15" font-weight="700"><tspan fill="${cor.ouro}">root@garcianotinany</tspan><tspan fill="${cor.texto}">:</tspan><tspan fill="${cor.azul}">~/github</tspan><tspan fill="${cor.texto}">#</tspan></text>
+  <rect class="cursor" x="320" y="60" width="9" height="17" fill="${cor.ouro}"/>
 </g>
 <g class="sobe" style="animation-delay:.25s">
-  <text x="54" y="178" class="t" font-size="64" font-weight="600" letter-spacing="-2" fill="${cor.texto}">Garciano <tspan class="s" font-style="italic" font-weight="400" fill="${cor.ouro}" letter-spacing="-1">Tinany</tspan></text>
+  <text x="52" y="178" class="t" font-size="76" font-weight="900" letter-spacing="-2" fill="${cor.texto}">Garciano <tspan fill="${cor.ouro}">Tinany</tspan></text>
 </g>
-<path class="linha" d="M56 206 H560" stroke="${cor.ouroEscuro}" stroke-width="1.2"/>
-<g class="sobe" style="animation-delay:.45s">
-  <text x="56" y="248" class="t" font-size="22" fill="${cor.texto}">Full stack developer, Luanda, Angola</text>
-  <text x="56" y="282" class="t" font-size="17" fill="${cor.texto2}">I build complete web systems, from the database to the interface.</text>
+<g class="sobe" style="animation-delay:.4s">
+  <text x="56" y="224" class="t" font-size="22" fill="${cor.texto}">Full stack developer</text>
+  <text x="56" y="256" class="t" font-size="17" fill="${cor.texto2}">I build web systems from the database to the screen people use.</text>
 </g>
-<g class="sobe" style="animation-delay:.65s">
-  <text x="56" y="330" class="m" font-size="12" letter-spacing="2" fill="${cor.texto3}">NEXT.JS  ·  REACT  ·  TYPESCRIPT  ·  NODE.JS  ·  EXPRESS  ·  MYSQL</text>
+<g class="sobe" style="animation-delay:.55s">
+  <text x="56" y="300" class="m" font-size="13" letter-spacing="1.5" fill="${cor.texto3}">next.js · react · node.js · express · mysql</text>
+</g>
+
+<g class="boneco">
+  <svg x="790" y="78" width="250" height="224" viewBox="0 -4 170 152" overflow="visible"><g class="av">${avatar}</g></svg>
+</g>
+<!-- o cafe quente ao lado do portatil -->
+<g class="sobe" style="animation-delay:.8s">
+  <g fill="none" stroke="#d9e4dc" stroke-width="3" stroke-linecap="round">
+    <path class="vapor" d="M1050 238 q-7 -10 0 -20 q7 -10 0 -20"/>
+    <path class="vapor v2" d="M1064 234 q-7 -10 0 -20 q7 -10 0 -20"/>
+    <path class="vapor v3" d="M1078 238 q-7 -10 0 -20 q7 -10 0 -20"/>
+  </g>
+  <ellipse cx="1064" cy="299" rx="46" ry="6" fill="#55655c"/>
+  <path d="M1084 262 q20 0 20 14 q0 14 -20 14" fill="none" stroke="#1a0f08" stroke-width="5"/>
+  <path d="M1084 262 q20 0 20 14 q0 14 -20 14" fill="none" stroke="#eef1ea" stroke-width="2.5"/>
+  <rect x="1040" y="246" width="48" height="50" rx="7" fill="#eef1ea" stroke="#1a0f08" stroke-width="3"/>
+  <rect x="1041.5" y="262" width="45" height="7" fill="${cor.ouro}"/>
+  <ellipse cx="1064" cy="247" rx="22" ry="4" fill="#4a2c18"/>
 </g>
 </svg>`
 }
@@ -226,8 +274,8 @@ function calendario(c) {
   const s = 18, c1 = s * Math.cos(Math.PI / 6), t1 = s * Math.sin(Math.PI / 6)
   const ox = 60, oy = 380, alto = 56
 
-  // verde escuro ate dourado, conforme a quantidade
-  const topos = ["#151c1d", "#1f5c4a", "#2f8a6c", "#3fae8c", "#d9b25a"]
+  // do verde escuro ao verde vivo, conforme a quantidade
+  const topos = ["#16201a", "#2c4a14", "#4c7a1a", "#7fbf1f", "#a7f432"]
   const escurece = (hex, f) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0")).join("")
   const nivel = (n) => (n === 0 ? 0 : Math.min(4, 1 + Math.floor((Math.log(1 + n) / Math.log(1 + max)) * 3.999)))
   const f = (v) => v.toFixed(1)

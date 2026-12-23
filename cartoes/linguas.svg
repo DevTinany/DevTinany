@@ -8,32 +8,32 @@
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }
   .cresce { transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: cresce 1s cubic-bezier(.22,1,.36,1) forwards; }
   @keyframes cresce { to { transform: scaleX(1); } }</style>
-<rect x=".5" y=".5" width="559" height="339" rx="16" fill="#07090a" stroke="#1c2426"/>
-<text x="28" y="44" class="m" font-size="12" letter-spacing="2" fill="#626b67">LANGUAGES</text>
-<path d="M28 72 H532" stroke="#1c2426"/><rect x="28.0" y="92" width="238.4" height="12" rx="3" fill="#d9b25a" class="cresce" style="animation-delay:0.2s"/><rect x="269.4" y="92" width="197.9" height="12" rx="3" fill="#3fae8c" class="cresce" style="animation-delay:0.3s"/><rect x="470.3" y="92" width="29.1" height="12" rx="3" fill="#ece8df" class="cresce" style="animation-delay:0.4s"/><rect x="502.4" y="92" width="26.2" height="12" rx="3" fill="#7fd1b5" class="cresce" style="animation-delay:0.5s"/><rect x="531.5" y="92" width="2.0" height="12" rx="3" fill="#b78d30" class="cresce" style="animation-delay:0.6s"/><g class="sobe" style="animation-delay:0.30s">
-  <circle cx="34" cy="147" r="5" fill="#d9b25a"/>
-  <text x="50" y="152" class="t" font-size="16" fill="#ece8df">TypeScript</text>
-  <text x="532" y="152" class="m" font-size="14" text-anchor="end" fill="#9ba39f">47.9%</text>
-  <path d="M28 165 H532" stroke="#1c2426"/>
+<rect x=".5" y=".5" width="559" height="339" rx="16" fill="#0a0f0d" stroke="#1f2b24"/>
+<text x="28" y="44" class="m" font-size="12" letter-spacing="2" fill="#5f6f64">LANGUAGES</text>
+<path d="M28 72 H532" stroke="#1f2b24"/><rect x="28.0" y="92" width="230.7" height="12" rx="3" fill="#a7f432" class="cresce" style="animation-delay:0.2s"/><rect x="261.7" y="92" width="201.8" height="12" rx="3" fill="#5fa04e" class="cresce" style="animation-delay:0.3s"/><rect x="466.5" y="92" width="31.9" height="12" rx="3" fill="#e8efe6" class="cresce" style="animation-delay:0.4s"/><rect x="501.4" y="92" width="27.2" height="12" rx="3" fill="#cdf98a" class="cresce" style="animation-delay:0.5s"/><rect x="531.6" y="92" width="2.0" height="12" rx="3" fill="#7fbf1f" class="cresce" style="animation-delay:0.6s"/><g class="sobe" style="animation-delay:0.30s">
+  <circle cx="34" cy="147" r="5" fill="#a7f432"/>
+  <text x="50" y="152" class="t" font-size="16" fill="#e8efe6">TypeScript</text>
+  <text x="532" y="152" class="m" font-size="14" text-anchor="end" fill="#9fb0a4">46.4%</text>
+  <path d="M28 165 H532" stroke="#1f2b24"/>
 </g><g class="sobe" style="animation-delay:0.38s">
-  <circle cx="34" cy="181" r="5" fill="#3fae8c"/>
-  <text x="50" y="186" class="t" font-size="16" fill="#ece8df">JavaScript</text>
-  <text x="532" y="186" class="m" font-size="14" text-anchor="end" fill="#9ba39f">39.9%</text>
-  <path d="M28 199 H532" stroke="#1c2426"/>
+  <circle cx="34" cy="181" r="5" fill="#5fa04e"/>
+  <text x="50" y="186" class="t" font-size="16" fill="#e8efe6">JavaScript</text>
+  <text x="532" y="186" class="m" font-size="14" text-anchor="end" fill="#9fb0a4">40.6%</text>
+  <path d="M28 199 H532" stroke="#1f2b24"/>
 </g><g class="sobe" style="animation-delay:0.46s">
-  <circle cx="34" cy="215" r="5" fill="#ece8df"/>
-  <text x="50" y="220" class="t" font-size="16" fill="#ece8df">CSS</text>
-  <text x="532" y="220" class="m" font-size="14" text-anchor="end" fill="#9ba39f">6.4%</text>
-  <path d="M28 233 H532" stroke="#1c2426"/>
+  <circle cx="34" cy="215" r="5" fill="#e8efe6"/>
+  <text x="50" y="220" class="t" font-size="16" fill="#e8efe6">HTML</text>
+  <text x="532" y="220" class="m" font-size="14" text-anchor="end" fill="#9fb0a4">6.9%</text>
+  <path d="M28 233 H532" stroke="#1f2b24"/>
 </g><g class="sobe" style="animation-delay:0.54s">
-  <circle cx="34" cy="249" r="5" fill="#7fd1b5"/>
-  <text x="50" y="254" class="t" font-size="16" fill="#ece8df">HTML</text>
-  <text x="532" y="254" class="m" font-size="14" text-anchor="end" fill="#9ba39f">5.8%</text>
-  <path d="M28 267 H532" stroke="#1c2426"/>
+  <circle cx="34" cy="249" r="5" fill="#cdf98a"/>
+  <text x="50" y="254" class="t" font-size="16" fill="#e8efe6">CSS</text>
+  <text x="532" y="254" class="m" font-size="14" text-anchor="end" fill="#9fb0a4">6.0%</text>
+  <path d="M28 267 H532" stroke="#1f2b24"/>
 </g><g class="sobe" style="animation-delay:0.62s">
-  <circle cx="34" cy="283" r="5" fill="#b78d30"/>
-  <text x="50" y="288" class="t" font-size="16" fill="#ece8df">Dockerfile</text>
-  <text x="532" y="288" class="m" font-size="14" text-anchor="end" fill="#9ba39f">0.1%</text>
-  <path d="M28 301 H532" stroke="#1c2426"/>
+  <circle cx="34" cy="283" r="5" fill="#7fbf1f"/>
+  <text x="50" y="288" class="t" font-size="16" fill="#e8efe6">Dockerfile</text>
+  <text x="532" y="288" class="m" font-size="14" text-anchor="end" fill="#9fb0a4">0.1%</text>
+  <path d="M28 301 H532" stroke="#1f2b24"/>
 </g>
 </svg>
