@@ -10,7 +10,7 @@
   @keyframes cresce { to { transform: scaleX(1); } }</style>
 <rect x=".5" y=".5" width="559" height="339" rx="16" fill="#0a0f0d" stroke="#1f2b24"/>
 <text x="28" y="44" class="m" font-size="12" letter-spacing="2" fill="#5f6f64">LANGUAGES</text>
-<path d="M28 72 H532" stroke="#1f2b24"/><rect x="28.0" y="92" width="232.1" height="12" rx="3" fill="#a7f432" class="cresce" style="animation-delay:0.2s"/><rect x="263.1" y="92" width="199.9" height="12" rx="3" fill="#5fa04e" class="cresce" style="animation-delay:0.3s"/><rect x="466.0" y="92" width="32.2" height="12" rx="3" fill="#e8efe6" class="cresce" style="animation-delay:0.4s"/><rect x="501.1" y="92" width="27.4" height="12" rx="3" fill="#cdf98a" class="cresce" style="animation-delay:0.5s"/><rect x="531.6" y="92" width="2.0" height="12" rx="3" fill="#7fbf1f" class="cresce" style="animation-delay:0.6s"/><g class="sobe" style="animation-delay:0.30s">
+<path d="M28 72 H532" stroke="#1f2b24"/><rect x="28.0" y="92" width="231.8" height="12" rx="3" fill="#a7f432" class="cresce" style="animation-delay:0.2s"/><rect x="262.8" y="92" width="199.9" height="12" rx="3" fill="#5fa04e" class="cresce" style="animation-delay:0.3s"/><rect x="465.7" y="92" width="32.1" height="12" rx="3" fill="#e8efe6" class="cresce" style="animation-delay:0.4s"/><rect x="500.8" y="92" width="27.7" height="12" rx="3" fill="#cdf98a" class="cresce" style="animation-delay:0.5s"/><rect x="531.6" y="92" width="2.0" height="12" rx="3" fill="#7fbf1f" class="cresce" style="animation-delay:0.6s"/><g class="sobe" style="animation-delay:0.30s">
   <circle cx="34" cy="147" r="5" fill="#a7f432"/>
   <text x="50" y="152" class="t" font-size="16" fill="#e8efe6">TypeScript</text>
   <text x="532" y="152" class="m" font-size="14" text-anchor="end" fill="#9fb0a4">46.6%</text>
@@ -18,7 +18,7 @@
 </g><g class="sobe" style="animation-delay:0.38s">
   <circle cx="34" cy="181" r="5" fill="#5fa04e"/>
   <text x="50" y="186" class="t" font-size="16" fill="#e8efe6">JavaScript</text>
-  <text x="532" y="186" class="m" font-size="14" text-anchor="end" fill="#9fb0a4">40.2%</text>
+  <text x="532" y="186" class="m" font-size="14" text-anchor="end" fill="#9fb0a4">40.3%</text>
   <path d="M28 199 H532" stroke="#1f2b24"/>
 </g><g class="sobe" style="animation-delay:0.46s">
   <circle cx="34" cy="215" r="5" fill="#e8efe6"/>
@@ -28,7 +28,7 @@
 </g><g class="sobe" style="animation-delay:0.54s">
   <circle cx="34" cy="249" r="5" fill="#cdf98a"/>
   <text x="50" y="254" class="t" font-size="16" fill="#e8efe6">CSS</text>
-  <text x="532" y="254" class="m" font-size="14" text-anchor="end" fill="#9fb0a4">6.0%</text>
+  <text x="532" y="254" class="m" font-size="14" text-anchor="end" fill="#9fb0a4">6.1%</text>
   <path d="M28 267 H532" stroke="#1f2b24"/>
 </g><g class="sobe" style="animation-delay:0.62s">
   <circle cx="34" cy="283" r="5" fill="#7fbf1f"/>
